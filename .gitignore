@@ -1,0 +1,23 @@
+# secrets
+.env
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+*.asc
+
+# private/core
+core/
+internal/
+private/
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/

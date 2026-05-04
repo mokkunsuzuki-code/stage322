@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stage322: Proof History Chain</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #111827;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    code, pre {
+      background: #f3f4f6;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .chain {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .proof {
+      border-left: 5px solid #111827;
+      padding-left: 16px;
+      margin: 16px 0;
+    }
+    .hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">REMEDA Stage322</span>
+
+  <h1>Proof History Chain</h1>
+
+  <p>
+    Stage322 upgrades a single signed proof into a continuous audit history.
+    Each proof record contains the hash of the previous record.
+    If one record is modified, the chain verification fails.
+  </p>
+
+  <div class="card">
+    <h2>What This Proves</h2>
+    <p><strong>Before:</strong> Single proof URL</p>
+    <p><strong>After:</strong> Continuous proof history for audit infrastructure</p>
+  </div>
+
+  <div class="card">
+    <h2>Proof History</h2>
+    <p class="chain">#1 → #2 → #3</p>
+    <div id="history">Loading history.json...</div>
+  </div>
+
+  <div class="card">
+    <h2>Verify Chain</h2>
+    <p>Run:</p>
+    <pre>python3 verify_chain.py</pre>
+  </div>
+
+  <div class="card">
+    <h2>Security Boundary</h2>
+    <p>
+      This repository exposes public proof history and verification methods only.
+      Private core logic, secrets, keys, databases, and internal systems are excluded.
+    </p>
+  </div>
+
+  <script>
+    fetch("./proof/history.json")
+      .then(r => r.json())
+      .then(history => {
+        const el = document.getElementById("history");
+        el.innerHTML = history.map((item, i) => `
+          <div class="proof">
+            <h3>#${i + 1} ${item.proof_id}</h3>
+            <p><strong>Timestamp:</strong> ${item.timestamp}</p>
+            <p><strong>Previous Hash:</strong></p>
+            <div class="hash">${item.previous_hash}</div>
+            <p><strong>Current Hash:</strong></p>
+            <div class="hash">${item.current_hash}</div>
+          </div>
+        `).join("");
+      })
+      .catch(err => {
+        document.getElementById("history").textContent = "Failed to load history.json";
+      });
+  </script>
+</body>
+</html>
